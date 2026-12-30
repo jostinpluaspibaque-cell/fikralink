@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fibralink - Planes de Acceso</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #eef4fa;
+            color: #263b53;
+        }
+
+        .encabezado {
+            background: linear-gradient(135deg, #102b50, #087eaa);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 5px solid #42d6e8;
+        }
+
+        .encabezado h1 {
+            color: #ffffff;
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .encabezado p {
+            font-size: 18px;
+            color: #d8f7ff;
+        }
+
+        .contenido-cuerpo {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .principal {
+            flex: 3;
+            min-width: 0;
+        }
+
+        .seccion {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(16, 43, 80, 0.08);
+        }
+
+        .seccion h2 {
+            color: #087eaa;
+            font-size: 26px;
+            border-bottom: 3px solid #42d6e8;
+            padding-bottom: 12px;
+        }
+
+        .seccion > p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .tarjeta {
+            background-color: #f5faff;
+            border: 1px solid #dceaf4;
+            border-left: 5px solid #18b8d0;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 20px 0;
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 7px 18px rgba(16, 43, 80, 0.12);
+        }
+
+        .tarjeta h3 {
+            color: #087eaa;
+            font-size: 21px;
+        }
+
+        .precio {
+            color: #102b50;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .tarjeta ul {
+            line-height: 2;
+            padding-left: 22px;
+        }
+
+        .tabla {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .tabla th {
+            background-color: #102b50;
+            color: white;
+        }
+
+        .tabla td, .tabla th {
+            padding: 15px 10px;
+            border: 1px solid #d7e3ed;
+            text-align: center;
+        }
+
+        .tabla tr:nth-child(even) {
+            background-color: #e9f7fb;
+        }
+
+        .formulario {
+            background-color: #f5faff;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #dceaf4;
+        }
+
+        .formulario label {
+            display: block;
+            font-weight: bold;
+            color: #183153;
+            margin: 15px 0 7px;
+        }
+
+        .formulario input,
+        .formulario select,
+        .formulario textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bfd1e1;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            background-color: white;
+        }
+
+        .formulario input:focus,
+        .formulario select:focus,
+        .formulario textarea:focus {
+            outline: none;
+            border-color: #087eaa;
+            box-shadow: 0 0 5px #42d6e8;
+        }
+
+        .boton {
+            background-color: #087eaa;
+            color: white;
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background-color: #102b50;
+        }
+
+        .lateral {
+            flex: 1;
+            min-width: 220px;
+            background: linear-gradient(160deg, #102b50, #087eaa);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(16, 43, 80, 0.12);
+        }
+
+        .lateral h2 {
+            color: #42d6e8;
+            border-bottom: 2px solid #42d6e8;
+            padding-bottom: 12px;
+        }
+
+        .lateral p {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .pie {
+            background-color: #102b50;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 750px) {
+            .contenido-cuerpo {
+                flex-direction: column;
+            }
+
+            .principal, .lateral {
+                width: 100%;
+            }
+
+            .encabezado h1 {
+                font-size: 29px;
+            }
+
+            .seccion {
+                padding: 20px;
+            }
+
+            .tabla td, .tabla th {
+                padding: 10px 5px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class ="encabezado">
+        <h1>Fibralink - Planes de Acceso</h1>
+        <p>Conexión rápida y confiable de alta velocidad</p>
+    </header>
+
+    <div class="contenido-cuerpo">
+        <main class="principal">
+            <section class="seccion">
+                <h2>Planes de Acceso</h2>
+                <p>Variadad de opciones para tus necesidades de conectividad</p>
+                
+                <article class="tarjeta">
+                    <h3>Plan básico</h3>
+                    <p class="precio">$19.99/mes</p>
+                    <p>Acceso ideal para uso diario</p>
+                    <ul>
+                        <li>Velocidad de descarga: 50 Mbps</li>
+                        <li>Velocidad de subida: 10 Mbps</li>
+                        <li>Límite de datos: 100 GB</li>
+                    </ul>
+                </article>
+
+                <article class="tarjeta">
+                    <h3>Plan Plus</h3>
+                    <p class="precio">$39.99/mes</p>
+                    <p>Perfecto para streaming y juegos en línea</p>
+                    <ul>
+                        <li>Velocidad de descarga: 100 Mbps</li>
+                        <li>Velocidad de subida: 20 Mbps</li>
+                        <li>Límite de datos: 500 GB</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="seccion">
+                <h2>Productos</h2>
+                <p>Equipos de red de alta calidad </p>
+                <article class="tarjeta">
+                    <h3>Router Wi-Fi 6</h3>
+                    <p class="precio">$99.99</p>
+                    <p>Conectividad rápida y estable para todos tus dispositivos</p>
+                </article>
+                <article class="tarjeta">
+                    <h3>Extensor de rango</h3>
+                    <p class="precio">$49.99</p>
+                    <p>Amplía la cobertura de tu red Wi-Fi en toda tu casa</p>
+                </article>
+            </section>
+
+            <section class="seccion">
+                <h2>Tabla comparativa</h2>
+                <table class="tabla" >
+                    <tr>
+                        <th>Plan</th>
+                        <th>Velocidad de descarga</th>
+                        <th>Precio</th>
+                    </tr>
+                    <tr>
+                        <td>Plan básico</td>
+                        <td>50 Mbps</td>
+                        <td>$19.99/mes</td>
+                    </tr>
+                    <tr>
+                        <td>Plan Plus</td>
+                        <td>100 Mbps</td>
+                        <td>$39.99/mes</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section class="seccion">
+                <h2>Formulario de solicitud</h2>
+                <form class="formulario">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="text" id="telefono" name="telefono" placeholder="Ingresa tu teléfono" required>
+
+                    <label for="plan">Selecciona un plan:</label>
+                    <select id="plan" name="plan" required>
+                        <option value="basico">Plan básico</option>
+                        <option value="plus">Plan Plus</option>
+                        <option value="router">Router Wi-Fi 6  </option>
+                        <option value="extensor">Extensor de rango</option>
+                    </select>
+
+                    <label for="mensaje">Comentarios:</label>
+                    <textarea id="mensaje" name="mensaje" placeholder="Escribe tus comentarios aquí" rows="3"></textarea>
+
+                    <button type="submit" class="boton">Enviar solicitud</button>
+                </form>
+            </section>
+        </main>
+
+        <aside class="lateral">
+            <h2>Contáctanos</h2>
+            <p>Teléfono: 5554515</p>
+            <p>Email: info@fibralink.com</p>
+        </aside>  
+    </div>
+
+    <footer class="pie">
+        <p>&copy; 2026 Fibralink. Todos los derechos reservados.
+        </p>
+    </footer>
+</body>
+</html>
